@@ -1,0 +1,317 @@
+:root {
+    --bg: #0b1020;
+    --card: #0f1724;
+    --accent: #e73b3b;
+    --white: #fff9f5;
+    --gold: #ffd166;
+    --highlight: #7efc9f;
+}
+
+
+/* Reset básico */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+    background: radial-gradient(ellipse at 10% 10%, #112 0%, #02030a 60%), var(--bg);
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* Stage */
+
+.stage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 28px;
+}
+
+
+/* Scene card */
+
+.scene {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    width: 100%;
+}
+
+
+/* Santa container */
+
+.santa {
+    width: 320px;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: 50% 60%;
+    transition: transform 200ms linear;
+}
+
+
+/* SVG coloring */
+
+.santa svg {
+    width: 100%;
+    height: auto;
+    display: block
+}
+
+.suit {
+    fill: var(--accent);
+    stroke: #9b1f1f;
+    stroke-width: 1
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .santa {
+        animation: none
+    }
+}
+
+.face {
+    fill: #ffd6b6
+}
+
+.beard {
+    fill: #fff;
+    stroke: none
+}
+
+.hat {
+    fill: var(--accent)
+}
+
+.pom {
+    fill: var(--gold)
+}
+
+.belt {
+    fill: #111
+}
+
+.buckle {
+    fill: var(--gold)
+}
+
+.pants {
+    fill: #7a0b0b
+}
+
+.glove {
+    fill: #fff
+}
+
+
+/* Message styling */
+
+.message {
+    flex: 1 1 380px;
+    min-width: 300px;
+    text-align: center;
+    padding: 10px 20px;
+}
+
+.message h1 {
+    font-size: 2.0rem;
+    line-height: 1.05;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.02);
+    transform-origin: center;
+}
+
+
+/* highlight and JOJOJO */
+
+.highlight {
+    color: var(--highlight);
+    font-weight: 800;
+    letter-spacing: 0.6px;
+}
+
+.jojo {
+    display: inline-block;
+    margin-left: 6px;
+    font-weight: 900;
+    color: var(--gold);
+    transform-origin: center;
+    animation: wiggle 1s infinite ease-in-out;
+}
+
+
+/* Controls */
+
+.controls {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    background: linear-gradient(180deg, #ffffff06, #ffffff03);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+}
+
+.controls label {
+    color: #ddd;
+    font-size: 0.9rem
+}
+
+
+/* Footer */
+
+.credit {
+    opacity: 0.6;
+    font-size: 0.9rem;
+    margin-top: 12px
+}
+
+
+/* Dance animations */
+
+
+/* movement of the whole santa body (hip sway) */
+
+@keyframes hip-sway {
+    0% {
+        transform: translateX(0) rotate(0deg) scale(1);
+    }
+    20% {
+        transform: translateX(-6px) rotate(-6deg) scale(1.01);
+    }
+    40% {
+        transform: translateX(6px) rotate(6deg) scale(0.99);
+    }
+    60% {
+        transform: translateX(-8px) rotate(-6deg) scale(1.02);
+    }
+    80% {
+        transform: translateX(8px) rotate(6deg) scale(0.98);
+    }
+    100% {
+        transform: translateX(0) rotate(0deg) scale(1);
+    }
+}
+
+
+/* butt wobble (using pseudo elements via SVG group transforms in JS) */
+
+@keyframes butt-wobble {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-4px) rotate(-4deg);
+    }
+    50% {
+        transform: translateY(0) rotate(4deg);
+    }
+    75% {
+        transform: translateY(4px) rotate(-4deg);
+    }
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+
+/* JOJO wiggle */
+
+@keyframes wiggle {
+    0% {
+        transform: rotate(0deg) translateY(0)
+    }
+    25% {
+        transform: rotate(-6deg) translateY(-2px)
+    }
+    50% {
+        transform: rotate(6deg) translateY(0)
+    }
+    75% {
+        transform: rotate(-6deg) translateY(2px)
+    }
+    100% {
+        transform: rotate(0deg) translateY(0)
+    }
+}
+
+
+/* When dancing, apply the animation; speed will be controlled via JS by changing animation-duration */
+
+.santa.dancing {
+    animation: hip-sway 1s ease-in-out infinite;
+}
+
+.santa.dancing .pants {
+    animation: butt-wobble 0.9s ease-in-out infinite;
+}
+
+.message.happy h1 {
+    animation: pop 1.2s ease-in-out infinite;
+}
+
+
+/* pop keyframes for message */
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03);
+        filter: drop-shadow(0 8px 18px rgba(255, 200, 0, 0.08));
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* layout tweaks for small screens */
+
+@media (max-width:720px) {
+    .scene {
+        flex-direction: column;
+        padding: 18px
+    }
+    .santa {
+        width: 260px;
+        height: 320px
+    }
+    .message h1 {
+        font-size: 1.5rem
+    }
+}
